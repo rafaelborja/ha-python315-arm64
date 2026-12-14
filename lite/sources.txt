@@ -5,5 +5,5 @@
 # Recorder loads only the SQLAlchemy dialect in use: PR head 1465ba42 (home-assistant/core#183398, branch lazy-recorder-dialects, merged with dev 44119e57)
 52d84a36f8e9dab54a920ab833c3580f72c730203f310cbefb4494d88551f339 recorder_db_schema.py https://raw.githubusercontent.com/rafaelborja/homeassistant-core/1465ba420ee718162ede5f95f08f31bdb7121ed0/homeassistant/components/recorder/db_schema.py
 5772cdd1f0ed18362f07cee01800d40fb6fa01681f05ef8879acdbea1cf09a3f recorder_auto_repairs_schema.py https://raw.githubusercontent.com/rafaelborja/homeassistant-core/1465ba420ee718162ede5f95f08f31bdb7121ed0/homeassistant/components/recorder/auto_repairs/schema.py
-# Matter client with a lazy cluster registry and compact attributes (prerelease asset of rafaelborja/matterjs-server v1.5.5-lowmem.1)
-2f7c76bb5ac1e9bbae010f0752942dbcccbbf9b74ed52f97a3b9dc7145fbbe72 matter_python_client-1.5.5+lowmem.1-py3-none-any.whl https://github.com/rafaelborja/matterjs-server/releases/download/v1.5.5-lowmem.1/matter_python_client-1.5.5%2Blowmem.1-py3-none-any.whl
+# Matter client with a lazy cluster registry and compact attributes (prerelease asset of rafaelborja/matterjs-server v1.6.1-lowmem.1)
+8aa77555015b3ba9ad9abafdb837ad0a0e876f7512b48eccb3e2f2acf7412300 matter_python_client-1.6.1+lowmem.1-py3-none-any.whl https://github.com/rafaelborja/matterjs-server/releases/download/v1.6.1-lowmem.1/matter_python_client-1.6.1%2Blowmem.1-py3-none-any.whl

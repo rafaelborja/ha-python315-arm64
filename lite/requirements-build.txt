@@ -1,2 +1,0 @@
-# Compiled replacements: built as cp315 musl arm64 wheels from the PyPI sdist (hash-checked) in Dockerfile.builder.
-dbus-fast==5.2.0 --hash=sha256:a4a5dddc04b1ade5eb7650d791e2f6fb7c1334595593473914e78a2526ecddda

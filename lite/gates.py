@@ -30,7 +30,7 @@ def fresh(code):
 
 
 # Versions of every replaced distribution
-want = {"aiooui": "0.1.11", "dbus-fast": "5.2.0", "matter-python-client": "1.5.5+lowmem.1"}
+want = {"matter-python-client": "1.6.1+lowmem.1"}  # aiooui 0.1.11 and dbus-fast 5.2.0 are upstream pins since 2026.12
 for pkg, v in want.items():
     assert m.version(pkg) == v, (pkg, m.version(pkg), v)
 ok("versions " + ", ".join(f"{k} {v}" for k, v in want.items()))
@@ -42,8 +42,8 @@ ok("dbus-fast compiled marshaller")
 # matter-python-client lowmem: lazy cluster registry + compact attributes; HA's matter integration imports
 r = fresh("import chip.clusters.ClusterObjects as co, chip.clusters.Objects as o; n = dict.__len__(co.ALL_CLUSTERS); "
           "c = co.ALL_CLUSTERS[6]; a = c.Attributes.OnOff; "
-          "assert c.__name__ == 'OnOff' and n < 156 and a.attribute_id == 0 and a.cluster_id == 6, (n, c, a); print(n)")
-ok(f"chip lazy registry + compact ({r} of 156 clusters loaded at import)")
+          "assert c.__name__ == 'OnOff' and n < 150 and a.attribute_id == 0 and a.cluster_id == 6, (n, c, a); print(n)")
+ok(f"chip lazy registry + compact ({r} of ~155 clusters loaded at import)")
 fresh("import homeassistant.components.matter, homeassistant.components.matter.discovery")
 ok("HA matter import")
 

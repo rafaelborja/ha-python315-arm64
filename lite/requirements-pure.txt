@@ -1,3 +1,0 @@
-# Pure-Python replacements, downloaded from PyPI with hashes (pip download --no-deps --require-hashes).
-# Each one's pin is bumped in Home Assistant by bump_pins.py.
-aiooui==0.1.11 --hash=sha256:531e808bba926d80213413202243754a125a100b3e7912dadb3cd3f921e1665d

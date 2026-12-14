@@ -10,7 +10,7 @@ on:
         required: true
       ha_version:
         description: "HA version (core git tag for the tests)"
-        default: "2026.9.3"
+        default: "2026.12.2"
         required: true
       test_filter:
         description: "test filter file under lazy/ (without .json)"

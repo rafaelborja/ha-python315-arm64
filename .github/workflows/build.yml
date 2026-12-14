@@ -9,7 +9,7 @@ on:
     inputs:
       ha_version:
         description: "Home Assistant version (image tag and core git tag)"
-        default: "2026.11.0"
+        default: "2026.12.2"
         required: true
       py_image:
         description: "Python 3.15 image (must be the same Alpine release as the HA image)"

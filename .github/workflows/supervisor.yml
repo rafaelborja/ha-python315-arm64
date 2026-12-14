@@ -172,7 +172,9 @@ jobs:
           EOF
           cat > Dockerfile.suptest <<EOF
           FROM $OUT_IMAGE
-          RUN apk add --no-cache dbus && mkdir -p /run/dbus
+          # --upgrade dbus-libs too: the 2026.12 base ships an older libdbus than the repo's dbus-daemon
+          # ("Error relocating /usr/bin/dbus-daemon: symbol not found" -> no session bus, every bus test errors).
+          RUN apk add --no-cache --upgrade dbus dbus-libs && dbus-daemon --version | head -1 && mkdir -p /run/dbus
           RUN --mount=type=bind,source=out-test/wh,target=/tmp/wh python3.15 -m pip install -q --no-deps --no-index /tmp/wh/*.whl
           COPY sup-test-filter.json /etc/ha-lazy-filter.json
           EOF
@@ -210,6 +212,8 @@ jobs:
               return out
           e, l = res("res/eager.xml"), res("res/lazy.xml")
           if not e or not l: print("::error::missing junit"); raise SystemExit(1)
+          bad = sum(v[0] in ("failure", "error") for v in e.values())
+          if bad > len(e) // 10: print(f"::error::eager suite broken: {bad} of {len(e)} failing"); raise SystemExit(1)
           reg = {k: l[k][1] for k in e if e[k][0] == "passed" and k in l and l[k][0] in ("failure", "error")}
           print("eager failing:", sum(v[0] in ("failure", "error") for v in e.values()), "| lazy regressions:", len(reg))
           c = collections.Counter(re.sub(r"0x[0-9a-f]+|\d+", "N", m) for m in reg.values())

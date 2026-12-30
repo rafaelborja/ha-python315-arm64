@@ -228,6 +228,25 @@ jobs:
         run: |
           echo "${{ github.token }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
           mkdir -p wh-test; find wheels-test -name '*.whl' -exec cp {} wh-test/ \;
+          # Two versions of one package (2027.1: coverage 7.18.0 test pin + 7.18.1 from the image) make pip refuse
+          # the whole set: keep the version requirements_test.txt pins, else the newest.
+          python3 - <<'PY'
+          import pathlib, re
+          from packaging.version import Version
+          pins = {re.sub(r"[-_.]+", "-", a).lower(): b for a, b in re.findall(r"^([A-Za-z0-9_.-]+)==([^\s;#]+)",
+                  pathlib.Path("core/requirements_test.txt").read_text(), re.M)}
+          by = {}
+          for w in pathlib.Path("wh-test").glob("*.whl"):
+              n, v = w.name.split("-")[:2]
+              by.setdefault(re.sub(r"[-_.]+", "-", n).lower(), []).append((v, w))
+          for n, ws in by.items():
+              if len(ws) > 1:
+                  keep = next((w for v, w in ws if v == pins.get(n)), max(ws, key=lambda x: Version(x[0]))[1])
+                  for v, w in ws:
+                      if w != keep:
+                          w.unlink()
+                  print(f"duplicate {n}: kept {keep.name}")
+          PY
           # HA's own test packages (2026.11+: tests/conftest.py imports pytest_homeassistant), pure Python, no deps
           for p in core/packages/pytest-homeassistant core/packages/pylint-home-assistant; do
             [ -d "$p" ] && python3 -m pip wheel -q --no-deps --ignore-requires-python -w wh-test "$p"

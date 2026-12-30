@@ -13,7 +13,7 @@ on:
         required: true
       ha_version:
         description: "Home Assistant version of the base image (output tag prefix; checked against the image)"
-        default: "2026.12.2"
+        default: "2027.1.0b0"
         required: true
       py_image:
         description: "Python 3.15 image for the wheel builder (same as the base image's)"

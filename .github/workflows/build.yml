@@ -222,6 +222,7 @@ jobs:
             /pylint/
             /packages/
             /pyproject.toml
+            /requirements_test.txt
       - uses: actions/download-artifact@v4
         with: { name: wheels-test, path: wheels-test }
       - name: test image

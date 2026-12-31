@@ -249,7 +249,7 @@ jobs:
                   print(f"duplicate {n}: kept {keep.name}")
           PY
           # HA's own test packages (2026.11+: tests/conftest.py imports pytest_homeassistant), pure Python, no deps
-          for p in core/packages/pytest-homeassistant core/packages/pylint-home-assistant; do
+          for p in core/packages/pytest-homeassistant core/packages/pylint-home-assistant core/packages/pylint-homeassistant; do
             [ -d "$p" ] && python3 -m pip wheel -q --no-deps --ignore-requires-python -w wh-test "$p"
           done
           docker build -q -t ha-py315-test --build-arg BASE="$IMAGE" -f Dockerfile.test .
